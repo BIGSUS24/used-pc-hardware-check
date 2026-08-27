@@ -1,0 +1,78 @@
+=============================================================================
+WHAT IS ALREADY IN THIS FOLDER - nothing to download
+=============================================================================
+
+These came with the package. You do not need to fetch anything for a full run.
+
+  memtest_vulkan.exe          VRAM bit-error test + real-capacity proof
+  vkpeak.exe                  GPU compute throughput (Vulkan)
+  clpeak/                     GPU compute throughput, second opinion
+  smartmontools/bin/          smartctl - drive odometer + SMART attributes
+  diskspd.exe                 sequential + 4K random storage speed
+  7z.exe                      CPU compression benchmark
+  7zextra/x64/7za.exe         CPU compression, second binary
+  zstd/                       CPU compression, third datapoint
+  ycruncher/                  CPU stress + Pi Spot Check (correctness proof)
+  furmark2/FurMark_win64/     GPU render FPS + thermal soak + artifact scan
+  cpuz/cpuz.exe               CPU-Z report and bench  (NEEDS ADMIN)
+  presentmon/PresentMon.exe   real frametimes
+  lhm/                        LibreHardwareMonitorLib - sensors
+
+  dxdiag                      NOT here and does not need to be. It ships with
+                              Windows in System32; the script finds it there.
+
+
+=============================================================================
+THE TWO MOST VALUABLE ADDITIONS, AND WHY
+=============================================================================
+
+y-cruncher does something no other tool here does: it proves the CPU computes
+CORRECTLY, not just quickly. Its Pi run ends with
+
+    Spot Check: Good through 500,000,000
+
+A CPU that is unstable, badly overclocked or degraded fails that check while
+still posting a normal-looking benchmark score. It also reports the sustained
+all-core clock under real load, which is the number that exposes a thermal or
+power-limit problem.
+
+FurMark closes the render gap. vkpeak and clpeak measure raw shader maths and
+never draw a single frame, so before FurMark there was no FPS number and no
+sustained GPU heat. FurMark gives both, plus an artifact scanner that catches
+the visual corruption a mining-damaged or dying card produces.
+
+
+=============================================================================
+TWO TRAPS THAT COST REAL TIME - do not undo these
+=============================================================================
+
+1. FurMark needs --demo. Without it FurMark starts, lists the adapters, exits
+   after one second having benchmarked NOTHING, and still reports success.
+
+2. FurMark's portable zip SHIPS _scores.csv already filled in with Geeks3D's
+   own results - an RTX 5070 at 3440x1440. If that file is collected without
+   filtering, the report shows someone else's GPU as the seller's. The script
+   now deletes it before every run. Do not put it back.
+
+Also: on a hybrid iGPU+dGPU laptop, pass --hpgfx 1 or FurMark renders on the
+integrated GPU. And trust the LOG for temperature, not the CSV - measured on
+this machine the CSV said 59C (the iGPU) while the log correctly showed the
+discrete GPU at 82C.
+
+
+=============================================================================
+DELIBERATELY NOT BUNDLED
+=============================================================================
+
+  OCCT              CLI and CSV export are Enterprise-licence only
+  3DMark            command-line automation needs paid Professional
+  Cinebench         account-gated at Maxon, and ~500MB
+  GravityMark       no direct download URL, fetch manually if you want it
+  GPU-Z             download is behind a server-selection form. Not a real
+                    gap: real VRAM comes from the registry plus memtest, and
+                    a VBIOS name is unverifiable testimony anyway
+  CrystalDiskInfo   gated too, and smartctl already returns everything
+  OpenSSL           no licence-clean portable build to redistribute
+
+The JSON separates these from tools that are merely missing: they appear under
+coverage.tools_unobtainable with the reason, not as an untested gap.
